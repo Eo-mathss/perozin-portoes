@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Static sales site (pt-BR) for electric gate motors, spare parts, electrical work and installation. Every call to action opens WhatsApp with a pre-written message. The owner speaks Brazilian Portuguese; site copy, code comments and identifiers are in Portuguese. The interactive style follows https://www.demaispiscinas.com.br/ (the owner's earlier site), especially its "Monte a sua piscina" builder.
 
-The business name is "Perozin & Martins" (Perozin first, at the owner's request; the GitHub repo still carries the earlier name, MARPE). The service area is only Pompeia for now. Name and city are also hard-coded in `index.html` (`<title>`, meta description and the no-JS fallback text), in addition to `js/config.js`.
+The business name is "Perozin & Martins" (Perozin first, at the owner's request: Perozin Instalações Elétricas, already well known in Pompeia, is behind the project; the GitHub repo still carries the earlier name, MARPE). The service area is only Pompeia for now. Name and city are also hard-coded in `index.html` (`<title>`, meta description and the no-JS fallback text), in addition to `js/config.js`.
 
 ## Commands
 
