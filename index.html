@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MARPE | Motor de portão, peças e instalação</title>
+  <meta name="description" content="Motor para portão deslizante e basculante, placas, sensores, controles, peças de reposição, parte elétrica e instalação. Orçamento pelo WhatsApp.">
+  <meta name="theme-color" content="#18212b">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@75..125,400..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-zap" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3.500 20.500 4.800 16A8.800 8.800 0 1 1 8 19.200z"/><path fill="currentColor" d="M8.600 7.300c.4-.4 1-.3 1.200.2l.6 1.400c.1.300 0 .6-.2.900l-.5.600c.7 1.400 1.700 2.400 3.200 3.100l.7-.7c.2-.2.500-.3.800-.2l1.500.7c.4.200.6.700.3 1.100-.6 1.200-1.800 1.600-3 1.200-2.700-.8-4.700-2.800-5.500-5.400-.3-1.100 0-2.200.9-2.900z"/></symbol>
+    <symbol id="i-marca" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#ffc81a"/><path d="M12 46V16h8l12 15 12-15h8v30h-9V30L32 43 21 30v16z" fill="#18212b"/><path d="M8 53h48" stroke="#18212b" stroke-width="4"/></symbol>
+  </svg>
+
+  <header class="barra">
+    <a class="marca" href="#conteudo"><svg aria-hidden="true"><use href="#i-marca"/></svg><span data-nome>MARPE</span></a>
+    <button id="btn-menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" aria-label="Principal">
+      <a href="#pecas">Peças</a><a href="#defeito">Deu defeito?</a><a href="#monte">Monte o seu</a><a href="#videos" data-videos hidden>Vídeos</a><a href="#duvidas">Dúvidas</a>
+      <button type="button" id="btn-letra" aria-pressed="false" aria-label="Aumentar a letra do site">A+</button>
+      <a class="zap" data-zap="">Pedir orçamento</a>
+    </nav>
+  </header>
+
+  <main id="conteudo">
+    <section class="abertura">
+      <div class="abertura-texto">
+        <h1><span>Aperte o botão. </span><span>O portão faz o resto.</span></h1>
+        <div>
+          <p>Motor, peças, parte elétrica e instalação para portão deslizante e basculante<span data-se="cidade" hidden> em <span data-valor-site></span></span>.<span data-se="marca" hidden> Trabalhamos com foco na linha <span data-valor-site></span>.</span></p>
+          <a class="zap grande" data-zap=""><svg aria-hidden="true"><use href="#i-zap"/></svg>Pedir orçamento no WhatsApp</a>
+        </div>
+      </div>
+      <div class="rua">
+        <svg id="cena-topo" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Casa com portão deslizante automático"></svg>
+        <div class="remoto" role="group" aria-label="Controle do portão">
+          <button type="button" class="principal" data-controle="abrir"><span>Abrir</span></button>
+          <button type="button" data-controle="raiox" aria-pressed="false">Raio-x</button>
+          <button type="button" data-controle="bola">Jogar bola</button>
+          <button type="button" data-controle="noite" aria-pressed="false">Noite</button>
+          <p id="estado" aria-live="polite">Portão fechado.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="pecas" id="pecas">
+      <h2>O que tem atrás do muro</h2>
+      <p class="sub">Toque em uma peça para ver onde ela fica e para que serve.</p>
+      <div id="abas" role="tablist" aria-label="Peças e serviços"></div>
+      <div class="vitrine">
+        <svg id="cena-pecas" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Motor do portão visto por dentro, com a peça escolhida em destaque"></svg>
+        <div id="peca" role="tabpanel"><h3></h3><p class="resumo"></p><p class="texto"></p><a class="zap" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-zap"/></svg>Perguntar no WhatsApp</a></div>
+      </div>
+    </section>
+
+    <section class="defeito" id="defeito">
+      <h2>O que o seu portão está fazendo?</h2>
+      <div class="defeito-area">
+        <div id="sintomas" role="group" aria-label="Escolha o problema"></div>
+        <div id="laudo" aria-live="polite"><h3></h3><dl><dt>Tente antes</dt><dd class="tente"></dd><dt>O que costuma ser</dt><dd class="causa"></dd></dl><a class="zap" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-zap"/></svg>Pedir conserto</a><small>Não abra a tampa do motor com a energia ligada.</small></div>
+      </div>
+    </section>
+
+    <section class="monte" id="monte">
+      <h2>Monte o seu portão</h2>
+      <p class="sub">Escolha, veja abrir e mande para a gente fazer o orçamento.</p>
+      <div class="monte-area">
+        <form id="monte-form" autocomplete="off">
+          <fieldset><legend>Como ele abre</legend><div class="opcoes"><label><input type="radio" name="tipo" value="Deslizante" checked><span>Deslizante</span></label><label><input type="radio" name="tipo" value="Basculante"><span>Basculante</span></label></div></fieldset>
+          <fieldset><legend>Tamanho</legend>
+            <div class="passo"><label for="m-largura">Largura <output data-valor="largura"></output></label><div><button type="button" data-menos="largura" aria-label="Diminuir largura">−</button><input id="m-largura" name="largura" type="range" min="2" max="8" step="0.25" value="3.5"><button type="button" data-mais="largura" aria-label="Aumentar largura">+</button></div></div>
+            <div class="passo"><label for="m-altura">Altura <output data-valor="altura"></output></label><div><button type="button" data-menos="altura" aria-label="Diminuir altura">−</button><input id="m-altura" name="altura" type="range" min="1.5" max="3.5" step="0.1" value="2.3"><button type="button" data-mais="altura" aria-label="Aumentar altura">+</button></div></div>
+          </fieldset>
+          <fieldset><legend>Modelo e cor</legend><div class="opcoes"><label><input type="radio" name="modelo" value="Ripado" checked><span>Ripado</span></label><label><input type="radio" name="modelo" value="Fechado"><span>Fechado</span></label><label><input type="radio" name="modelo" value="Grade"><span>Grade</span></label></div>
+            <div class="opcoes"><label><input type="radio" name="cor" value="Preto" checked><span><i style="--c:#1f2730"></i>Preto</span></label><label><input type="radio" name="cor" value="Cinza"><span><i style="--c:#8a969f"></i>Cinza</span></label><label><input type="radio" name="cor" value="Branco"><span><i style="--c:#fff"></i>Branco</span></label><label><input type="radio" name="cor" value="Madeira"><span><i style="--c:#a9683c"></i>Madeira</span></label></div></fieldset>
+          <fieldset><legend>Hoje eu tenho</legend><div class="opcoes"><label><input type="radio" name="motor" value="Tenho o portão, falta o motor" checked><span>Portão sem motor</span></label><label><input type="radio" name="motor" value="Tenho motor e quero trocar"><span>Motor para trocar</span></label><label><input type="radio" name="motor" value="Ainda não tenho o portão"><span>Nem o portão</span></label></div></fieldset>
+          <fieldset><legend>Onde vai ficar</legend><div class="opcoes"><label><input type="radio" name="uso" value="Casa" checked><span>Casa</span></label><label><input type="radio" name="uso" value="Prédio ou condomínio"><span>Prédio ou condomínio</span></label><label><input type="radio" name="uso" value="Empresa"><span>Empresa</span></label></div></fieldset>
+          <fieldset><legend>Quero também</legend><div class="opcoes"><label><input type="checkbox" name="extra" value="Sensor antiesmagamento" checked><span>Sensor antiesmagamento</span></label><label><input type="checkbox" name="extra" value="Luz de garagem"><span>Luz de garagem</span></label><label><input type="checkbox" name="extra" value="Abrir pelo celular"><span>Abrir pelo celular</span></label><label><input type="checkbox" name="extra" value="Parte elétrica"><span>Parte elétrica</span></label></div>
+            <div class="passo"><label for="m-controles">Controles <output data-valor="controles"></output></label><div><button type="button" data-menos="controles" aria-label="Menos controles">−</button><input id="m-controles" name="controles" type="range" min="1" max="10" value="2"><button type="button" data-mais="controles" aria-label="Mais controles">+</button></div></div></fieldset>
+          <label class="campo" for="m-cidade">Sua cidade ou bairro (se quiser)<input id="m-cidade" name="cidade" type="text" maxlength="80"></label>
+        </form>
+        <div class="monte-resultado">
+          <svg id="planta" viewBox="0 0 600 380" role="img" aria-label="Desenho do portão que você montou"></svg>
+          <p id="monte-dica" aria-live="polite"></p>
+          <div class="acoes"><button type="button" id="monte-testar">Abrir o portão</button><a class="zap grande" id="monte-enviar" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-zap"/></svg>Enviar no WhatsApp</a></div>
+          <small>Abre o WhatsApp com tudo escrito. As medidas são só uma ideia e podem mudar no orçamento.</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="videos" id="videos" data-videos hidden><h2>Veja funcionando</h2><div id="grade-videos"></div></section>
+
+    <section class="duvidas" id="duvidas">
+      <h2>Dúvidas comuns</h2>
+      <div>
+        <details><summary>E se faltar luz?</summary><p>O motor tem uma trava manual com chave. Você destrava e abre o portão na mão. A gente mostra como fazer na instalação.</p></details>
+        <details><summary>Dá para colocar motor no portão que eu já tenho?</summary><p>Na maioria das vezes, sim. O portão precisa correr leve na mão. Mande fotos dele fechado, aberto e do trilho.</p></details>
+        <details><summary>Deslizante ou basculante?</summary><p>O deslizante corre para o lado e pede espaço livre no muro. O basculante sobe e serve para quem não tem esse espaço. <a href="#monte">Monte os dois</a> e compare.</p></details>
+        <details><summary>É perigoso para criança e bicho?</summary><p>Por isso o sensor é importante: se algo cruza a passagem, o portão reabre. A força do motor também precisa estar bem regulada.</p></details>
+        <details><summary>Quanto custa?</summary><p>Depende do tamanho, do peso e do que já existe no local. Mande o seu portão pelo montador ou por foto e a gente responde com o orçamento.</p></details>
+      </div>
+    </section>
+
+    <section class="contato" id="contato">
+      <h2>Mande uma foto do seu portão</h2>
+      <p>Com a foto já dá para começar o orçamento. Se for defeito, um vídeo curto ajuda ainda mais.</p>
+      <a class="zap grande" data-zap="Olá! Vou mandar uma foto do meu portão para um orçamento."><svg aria-hidden="true"><use href="#i-zap"/></svg>Mandar foto no WhatsApp</a>
+      <a id="insta" data-se="instagram" hidden>Instagram @<span data-valor-site></span></a>
+    </section>
+  </main>
+
+  <footer><span class="marca"><svg aria-hidden="true"><use href="#i-marca"/></svg><span data-nome>MARPE</span></span><span>Martins &amp; Perozin</span><span data-se="cidade" hidden data-cidade><span data-valor-site></span></span></footer>
+  <a class="zap flutua" data-zap="" aria-label="Falar no WhatsApp"><svg aria-hidden="true"><use href="#i-zap"/></svg><span>WhatsApp</span></a>
+
+  <!-- Scripts comuns (sem type="module") para o site abrir também com dois cliques no arquivo. A ordem importa. -->
+  <script src="js/config.js"></script>
+  <script src="videos/lista.js"></script>
+  <script src="js/cena.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/monte.js"></script>
+</body>
+</html>
