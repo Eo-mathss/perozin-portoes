@@ -100,29 +100,6 @@ function diagnosticar(i) {
 sintomas.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) diagnosticar(+b.dataset.i); });
 diagnosticar(0);
 
-// ---------- vídeos ----------
-const lista = window.VIDEOS || [], grade = $('#grade-videos');
-if (lista.length) {
-  $$('[data-videos]').forEach((e) => { e.hidden = false; });
-  // O vídeo só começa a carregar quando chega perto da tela.
-  const perto = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.preload = 'metadata'; perto.unobserve(e.target); } }), { rootMargin: '300px' });
-  for (const v of lista) {
-    const fig = document.createElement('figure'), leg = document.createElement('figcaption');
-    let m;
-    if (v.youtube) {
-      m = document.createElement('iframe'); m.loading = 'lazy'; m.allowFullscreen = true; m.title = v.titulo;
-      m.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(v.youtube);
-    } else {
-      m = document.createElement('video'); m.controls = true; m.preload = 'none'; m.playsInline = true; m.setAttribute('aria-label', v.titulo);
-      m.src = 'videos/' + encodeURIComponent(v.arquivo);
-      m.addEventListener('play', () => $$('video', grade).forEach((o) => { if (o !== m) o.pause(); }));
-      m.addEventListener('error', () => fig.remove()); // nome errado: some só aquele vídeo
-      perto.observe(m);
-    }
-    leg.textContent = v.titulo; fig.append(m, leg); grade.append(fig);
-  }
-}
-
 // ---------- WhatsApp flutuante: some quando já há outro botão na tela ----------
 const flutua = $('.flutua'), naTela = new Set();
 const olho = new IntersectionObserver((es) => { es.forEach((e) => naTela[e.isIntersecting ? 'add' : 'delete'](e.target)); flutua.classList.toggle('escondida', naTela.size > 0); });

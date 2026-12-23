@@ -120,11 +120,6 @@ legend { padding: 0; margin-bottom: .6rem; font-weight: 700; font-size: 1.15rem;
 #monte-testar { min-height: 56px; padding: .6rem 1.3rem; border: 2px solid var(--tinta); border-radius: 8px; background: none; font-weight: 700; }
 .acoes .zap { flex: 1; }
 
-#grade-videos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 1.6rem 1.2rem; margin-top: 2.2rem; }
-#grade-videos video, #grade-videos iframe { width: 100%; aspect-ratio: 4 / 5; border: 0; border-radius: 10px; background: var(--tinta); }
-#grade-videos iframe { aspect-ratio: 16 / 9; }
-figcaption { margin-top: .5rem; font-weight: 600; }
-
 .duvidas { display: grid; grid-template-columns: 1fr 1.6fr; gap: 1.5rem 4rem; align-items: start; }
 .duvidas details { border-bottom: 1px solid var(--linha); }
 .duvidas summary { padding: 1.1rem 0; font-size: 1.25rem; font-weight: 650; cursor: pointer; }
