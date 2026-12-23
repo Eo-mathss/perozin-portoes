@@ -33,7 +33,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@75..125,400..900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=5">
+  <link rel="stylesheet" href="css/style.css?v=6">
 </head>
 <body>
   <noscript><p class="sem-js">Fale com a gente no WhatsApp: <a href="https://wa.me/5514996246240">(14) 99624-6240</a></p></noscript>
@@ -47,7 +47,7 @@
     <a class="marca" href="#conteudo"><svg aria-hidden="true"><use href="#i-marca"/></svg><span data-nome>Perozin &amp; Martins</span></a>
     <button id="btn-menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
     <nav id="menu" aria-label="Principal">
-      <a href="#pecas">Peças</a><a href="#defeito">Deu defeito?</a><a href="#monte">Monte o seu</a><a href="#outros">Outros serviços</a><a href="#duvidas">Dúvidas</a>
+      <a href="#pecas">Peças</a><a href="#defeito">Deu defeito?</a><a href="#monte">Monte o seu</a><a href="#mural" data-mural hidden>Mural</a><a href="#outros">Outros serviços</a><a href="#duvidas">Dúvidas</a>
       <button type="button" id="btn-letra" aria-pressed="false" title="Aumentar a letra do site">A+<span> Letra maior</span></button>
       <a class="zap" data-zap="">Pedir orçamento</a>
     </nav>
@@ -127,6 +127,13 @@
       </div>
     </section>
 
+    <section class="mural" id="mural" data-mural hidden>
+      <h2>Serviços da gente</h2>
+      <p class="sub">Toque na foto para ver maior.</p>
+      <div id="fotos"></div>
+      <button type="button" id="mais-fotos" hidden>Ver mais fotos</button>
+    </section>
+
     <section class="outros" id="outros">
       <h2>A gente também faz</h2>
       <p class="sub">Toque no serviço para pedir orçamento no WhatsApp.</p>
@@ -159,11 +166,17 @@
   <footer><span class="marca"><svg aria-hidden="true"><use href="#i-marca"/></svg><span data-nome>Perozin &amp; Martins</span></span><span data-se="empresa" hidden><span data-valor-site></span></span><span data-se="cidade" hidden><span data-valor-site></span></span></footer>
   <a class="zap flutua" data-zap="" aria-label="Falar no WhatsApp"><svg aria-hidden="true"><use href="#i-zap"/></svg><span>WhatsApp</span></a>
 
+  <dialog id="ampliar" aria-label="Foto ampliada">
+    <img alt=""><p></p>
+    <div><button type="button" data-passo="-1">Anterior</button><button type="button" data-fechar>Fechar</button><button type="button" data-passo="1">Próxima</button></div>
+  </dialog>
+
   <!-- Ao mudar CSS ou JS, aumente o ?v= para o navegador não usar a versão antiga. -->
   <!-- Scripts comuns (sem type="module") para o site abrir também com dois cliques no arquivo. A ordem importa. -->
-  <script src="js/config.js?v=5"></script>
-  <script src="js/cena.js?v=5"></script>
-  <script src="js/main.js?v=5"></script>
-  <script src="js/monte.js?v=5"></script>
+  <script src="js/config.js?v=6"></script>
+  <script src="fotos/lista.js"></script>
+  <script src="js/cena.js?v=6"></script>
+  <script src="js/main.js?v=6"></script>
+  <script src="js/monte.js?v=6"></script>
 </body>
 </html>

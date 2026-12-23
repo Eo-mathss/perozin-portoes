@@ -102,6 +102,39 @@ function diagnosticar(i) {
 sintomas.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { diagnosticar(+b.dataset.i); if (matchMedia('(max-width: 860px)').matches) laudo.scrollIntoView({ block: 'nearest' }); } });
 diagnosticar(0);
 
+// ---------- mural de fotos: a lista é gerada sozinha a partir da pasta fotos/ ----------
+const fotos = window.FOTOS || [], mural = $('#fotos'), ampliar = $('#ampliar'), maisFotos = $('#mais-fotos');
+const POR_VEZ = 9;
+let fotoAtual = 0;
+const dataBr = (d) => d.split('-').reverse().join('/');
+function maisDoMural() {
+  const inicio = mural.children.length;
+  fotos.slice(inicio, inicio + POR_VEZ).forEach((f, i) => {
+    const fig = document.createElement('figure'), bt = document.createElement('button'), img = new Image(), leg = document.createElement('figcaption'), dia = document.createElement('small');
+    bt.type = 'button'; bt.setAttribute('aria-label', 'Ampliar foto: ' + (f.legenda || 'serviço de ' + dataBr(f.data)));
+    img.alt = ''; img.loading = 'lazy'; img.decoding = 'async'; img.width = f.largura; img.height = f.altura; img.src = 'fotos/' + encodeURIComponent(f.arquivo);
+    leg.textContent = f.legenda; dia.textContent = dataBr(f.data); leg.append(dia);
+    bt.append(img); fig.append(bt, leg); mural.append(fig);
+    bt.addEventListener('click', () => { verFoto(inicio + i); ampliar.showModal(); });
+  });
+  maisFotos.hidden = mural.children.length >= fotos.length;
+}
+function verFoto(i) {
+  fotoAtual = (i + fotos.length) % fotos.length;
+  const f = fotos[fotoAtual], img = $('img', ampliar);
+  img.src = 'fotos/' + encodeURIComponent(f.arquivo); img.alt = f.legenda || 'Foto de serviço';
+  $('p', ampliar).textContent = [f.legenda, dataBr(f.data)].filter(Boolean).join(' · ');
+}
+if (fotos.length) { $$('[data-mural]').forEach((e) => { e.hidden = false; }); maisDoMural(); }
+maisFotos.addEventListener('click', maisDoMural);
+$$('[data-passo]', ampliar).forEach((b) => { b.hidden = fotos.length < 2; });
+ampliar.addEventListener('click', (e) => {
+  const b = e.target.closest('button');
+  if (e.target === ampliar || b?.hasAttribute('data-fechar')) ampliar.close();
+  else if (b) verFoto(fotoAtual + +b.dataset.passo);
+});
+ampliar.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); verFoto(fotoAtual + d); } });
+
 // ---------- WhatsApp flutuante: some quando já há outro botão na tela ----------
 const flutua = $('.flutua'), naTela = new Set();
 const olho = new IntersectionObserver((es) => { es.forEach((e) => naTela[e.isIntersecting ? 'add' : 'delete'](e.target)); flutua.classList.toggle('escondida', naTela.size > 0); });
