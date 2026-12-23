@@ -16,6 +16,7 @@ const menu = $('#menu'), btnMenu = $('#btn-menu');
 const abrirMenu = (sim) => { menu.classList.toggle('aberto', sim); btnMenu.setAttribute('aria-expanded', sim); btnMenu.textContent = sim ? 'Fechar' : 'Menu'; };
 btnMenu.addEventListener('click', () => abrirMenu(!menu.classList.contains('aberto')));
 menu.addEventListener('click', (e) => { if (e.target.closest('a')) abrirMenu(false); });
+document.addEventListener('click', (e) => { if (!e.target.closest('.barra')) abrirMenu(false); });
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.classList.contains('aberto')) { abrirMenu(false); btnMenu.focus(); } });
 const btnLetra = $('#btn-letra');
 const letra = (sim) => { document.documentElement.classList.toggle('letra-maior', sim); btnLetra.setAttribute('aria-pressed', sim); };
@@ -26,11 +27,38 @@ btnLetra.addEventListener('click', () => { const sim = btnLetra.getAttribute('ar
 const abertura = $('.abertura'), estado = $('#estado'), estreita = matchMedia('(max-width: 760px)');
 const cameraTopo = () => (estreita.matches ? [380, 0, 580, 430] : [0, 0, 1400, 430]);
 const btAbrir = $('[data-controle=abrir]');
+
+// Som feito na hora, sem arquivo: bip do controle e ronco do motor. Começa desligado.
+let audio = null, comSom = false, ronco = null;
+function bip() {
+  if (!comSom) return;
+  const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime;
+  o.frequency.value = 1900; g.gain.setValueAtTime(0.05, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.13);
+  o.connect(g).connect(audio.destination); o.start(t); o.stop(t + 0.14);
+}
+function motorSom(ligado) {
+  if (ronco && (!ligado || !comSom)) { const t = audio.currentTime; ronco.g.gain.setTargetAtTime(0.0001, t, 0.05); ronco.o.stop(t + 0.3); ronco = null; }
+  if (ligado && comSom && !ronco) {
+    const o = audio.createOscillator(), filtro = audio.createBiquadFilter(), g = audio.createGain();
+    o.type = 'sawtooth'; o.frequency.value = 74; filtro.type = 'lowpass'; filtro.frequency.value = 420;
+    g.gain.setValueAtTime(0.0001, audio.currentTime); g.gain.setTargetAtTime(0.09, audio.currentTime, 0.08);
+    o.connect(filtro).connect(g).connect(audio.destination); o.start(); ronco = { o, g };
+  }
+}
+function ligarSom(sim) {
+  const Audio = window.AudioContext || window.webkitAudioContext;
+  if (!Audio) return;
+  audio = audio || new Audio();
+  audio.resume(); comSom = sim;
+  if (sim) bip(); else motorSom(false);
+}
 const topo = window.criarCena($('#cena-topo'), {
   camera: cameraTopo(),
+  aoParar: () => motorSom(false),
   aoMudar: ({ alvo, pos, aviso }) => {
     estado.textContent = aviso || (pos === alvo ? (alvo ? 'Portão aberto.' : 'Portão fechado.') : (alvo ? 'Abrindo…' : 'Fechando…'));
     $('span', btAbrir).textContent = alvo ? 'Fechar' : 'Abrir';
+    motorSom(pos !== alvo);
   },
 });
 estreita.addEventListener('change', () => topo.camera(cameraTopo()));
@@ -38,10 +66,12 @@ $('.remoto').addEventListener('click', (e) => {
   const b = e.target.closest('[data-controle]');
   if (!b) return;
   const c = b.dataset.controle;
+  bip(); $('.remoto').classList.add('usado');
   if (c === 'abrir') return topo.alternar();
   if (c === 'bola') return topo.bola();
   const sim = b.getAttribute('aria-pressed') !== 'true';
   b.setAttribute('aria-pressed', sim);
+  if (c === 'som') { ligarSom(sim); estado.textContent = sim ? 'Som ligado. Aperte Abrir.' : 'Som desligado.'; return; }
   topo[c](sim);
   if (c === 'noite') abertura.classList.toggle('de-noite', sim);
   estado.textContent = c === 'raiox' ? (sim ? 'Raio-x: veja o motor atrás do muro.' : 'Raio-x desligado.') : (sim ? 'Noite.' : 'Dia.');
@@ -97,10 +127,10 @@ function diagnosticar(i) {
   $('h3', laudo).textContent = t; $('.tente', laudo).textContent = tente; $('.causa', laudo).textContent = causa;
   $('.zap', laudo).href = window.linkZap(`Olá! Meu portão está com problema: ${t.toLowerCase()}. Podem me ajudar?`);
 }
-sintomas.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) diagnosticar(+b.dataset.i); });
+sintomas.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { diagnosticar(+b.dataset.i); if (matchMedia('(max-width: 860px)').matches) laudo.scrollIntoView({ block: 'nearest' }); } });
 diagnosticar(0);
 
 // ---------- WhatsApp flutuante: some quando já há outro botão na tela ----------
 const flutua = $('.flutua'), naTela = new Set();
 const olho = new IntersectionObserver((es) => { es.forEach((e) => naTela[e.isIntersecting ? 'add' : 'delete'](e.target)); flutua.classList.toggle('escondida', naTela.size > 0); });
-$$('main .zap, #monte-form').forEach((z) => olho.observe(z));
+$$('main .zap, #monte-form, .remoto, .servicos, .vitrine').forEach((z) => olho.observe(z));

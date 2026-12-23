@@ -28,9 +28,9 @@
       <rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#4b5661"/><path d="M${x} ${chao - 16}h${w}v16h-${w}z" fill="#68747f"/>
       ${tem('Luz de garagem') ? `<path d="M${x + w / 2} ${y}l${w * 0.42} ${h}h-${w * 0.84}z" fill="#ffe39a" opacity=".5"/>` : ''}
       <g class="folha ${desl ? 'corre' : 'sobe'}" style="--w:${w}px;transform-origin:${x}px ${y}px"><g transform="translate(${x} ${y})">${folha(s, w, h)}</g></g>
-      <path d="M0 ${y - 12}h${x}v${h + 12}H0zM${x + w} ${y - 12}H600v${h + 12}H${x + w}z" fill="#d9774e" ${desl ? 'fill-opacity=".86"' : ''}/>
-      <path d="M0 ${y - 20}h${x}v10H0zM${x + w} ${y - 20}H600v10H${x + w}z" fill="#f7efe2"/>${desl ? '' : `<path d="M${x} ${y - 20}h${w}v20h-${w}z" fill="#f7efe2"/>`}
-      <path d="M0 ${chao}h600v70H0z" fill="#c9cdd1"/>
+      <path d="M-900 ${y - 12}H${x}v${h + 12}H-900zM${x + w} ${y - 12}H1500v${h + 12}H${x + w}z" fill="#d9774e" ${desl ? 'fill-opacity=".86"' : ''}/>
+      <path d="M-900 ${y - 20}H${x}v10H-900zM${x + w} ${y - 20}H1500v10H${x + w}z" fill="#f7efe2"/>${desl ? '' : `<path d="M${x} ${y - 20}h${w}v20h-${w}z" fill="#f7efe2"/>`}
+      <path d="M-900 ${chao}h2400v300H-900z" fill="#c9cdd1"/>
       ${desl ? `<g transform="translate(${x + w + 12} ${chao - 34})"><rect width="42" height="34" rx="6" fill="#eef1f3"/><path d="M0 17h42v17H0z" fill="#ffc81a"/><circle cx="12" cy="6" r="7" fill="#29333e"/></g>`
         : `<g transform="translate(${x + w + 8} ${y + 6})"><rect width="16" height="${h * 0.62}" rx="3" fill="#eef1f3"/><rect x="-3" y="${h * 0.62 - 6}" width="22" height="30" rx="4" fill="#ffc81a"/></g>`}
       ${tem('Sensor antiesmagamento') ? `<g fill="#10181f"><rect x="${x - 9}" y="${chao - 48}" width="9" height="16" rx="2"/><rect x="${x + w}" y="${chao - 48}" width="9" height="16" rx="2"/></g><path d="M${x} ${chao - 40}h${w}" stroke="#ff2d3f" stroke-width="2" stroke-dasharray="7 5"/>` : ''}

@@ -22,7 +22,7 @@
   const fone = (window.SITE.whatsapp || '').replace(/^55(\d\d)(\d{5})(\d{4})$/, '($1) $2-$3');
   const placa = `<g transform="translate(62 186)"><rect width="226" height="128" rx="4" fill="#fff"/><path d="M5 5h216v118H5z" fill="#c9cbd6"/><path d="M5 88q90-10 216 4v31H5z" fill="#ffc81a"/><path d="M5 86q90-10 216 5v4Q95 82 5 92z" fill="#d3261f"/>
     <path transform="translate(2 8) scale(1.12)" d="M43 3 17 30h11L14 44h12l-8 18 31-27H37l12-15H36z" fill="#ffc81a" stroke="#d3261f" stroke-width="2.500" stroke-linejoin="round"/>
-    <g fill="#18212b" font-weight="800"><text x="62" y="44" font-size="35" textLength="150" lengthAdjust="spacingAndGlyphs">PEROZIN</text><text x="63" y="60" font-size="11.500" font-weight="700" textLength="148" lengthAdjust="spacing">INSTALAÇÕES ELÉTRICAS</text><text x="137" y="77" font-size="13" text-anchor="middle">POMPEIA-SP</text><text x="113" y="116" font-size="22" text-anchor="middle">${fone}</text></g></g>`;
+    <g fill="#18212b" font-weight="800"><text x="62" y="37" font-size="31" textLength="150" lengthAdjust="spacingAndGlyphs">PEROZIN</text><text x="62" y="60" font-size="22" textLength="150" lengthAdjust="spacingAndGlyphs">&amp; MARTINS</text><text x="137" y="76" font-size="11.500" text-anchor="middle">PORTÕES E ELÉTRICA</text><text x="113" y="116" font-size="22" text-anchor="middle">${fone}</text></g></g>`;
 
   const desenho = () => `
   <g class="mundo">
@@ -73,14 +73,15 @@
     <g fill="#10181f"><rect x="409" y="315" width="11" height="20" rx="3"/><rect x="800" y="315" width="11" height="20" rx="3"/></g><circle cx="417" cy="325" r="2.500" fill="#ff2d3f"/><circle cx="803" cy="325" r="2.500" fill="#ff2d3f"/>
     <g data-p="bola" transform="translate(-60 372)"><g data-p="giro"><circle r="19" fill="#fff" stroke="#18212b" stroke-width="2"/><path d="M0-8 8-2 5 7h-10l-3-9z" fill="#18212b"/><path d="M0-8v-11M8-2l10-4M5 7l6 9M-5 7l-6 9M-8-2l-10-4" stroke="#18212b" stroke-width="2"/></g></g>
   </g>
+  <path class="escuro" d="M-900-900h3200v2200H-900z"/>
   <g class="luzes"><circle cx="405" cy="124" r="70" fill="#ffd76a" opacity=".28"/><circle cx="815" cy="124" r="70" fill="#ffd76a" opacity=".28"/><path d="M880 88h110v50H880zM400 88h110v50H400z" fill="#ffe39a"/><g fill="#fff3c4"><circle cx="405" cy="122" r="9"/><circle cx="815" cy="122" r="9"/></g></g>
   <g data-p="anel" fill="none" stroke="#ffc81a" stroke-width="3.500"></g>`;
 
-  window.criarCena = (svg, { camera, aoMudar = () => {} }) => {
+  window.criarCena = (svg, { camera, aoMudar = () => {}, aoParar = () => {} }) => {
     svg.innerHTML = desenho();
     const p = (n) => svg.querySelector(`[data-p=${n}]`);
     const el = Object.fromEntries(['portao', 'pinhao', 'bola', 'giro', 'feixe', 'anel'].map((n) => [n, p(n)]));
-    let pos = 0, alvo = 0, bola = null, fechaEm = 0, cam = [...camera], camAlvo = [...camera], antes = 0, quadro = 0;
+    let pos = 0, alvo = 0, bola = null, bolaEspera = false, fechaEm = 0, cam = [...camera], camAlvo = [...camera], antes = 0, quadro = 0;
 
     const pintar = () => {
       el.portao.setAttribute('transform', `translate(${pos * CURSO} 0)`);
@@ -97,7 +98,10 @@
       if (pos !== alvo) {
         const d = Math.sign(alvo - pos) * dt / 2.4;
         pos = Math.abs(alvo - pos) <= Math.abs(d) ? alvo : pos + d;
-        if (pos === alvo) aoMudar({ alvo, pos });
+        // No meio do teste da bola, o recado do sensor continua na tela.
+        if (pos === alvo && bola === null && !fechaEm) aoMudar({ alvo, pos });
+        if (pos === alvo) aoParar();
+        if (pos === 1 && bolaEspera) lancar();
         vivo = true;
       }
       if (bola !== null) {
@@ -115,6 +119,10 @@
       quadro = vivo ? requestAnimationFrame(passo) : 0;
       if (!vivo) antes = 0;
     }
+    function lancar() {
+      bolaEspera = false; bola = 180; el.feixe.setAttribute('opacity', 1);
+      irAlvo(0, 'Fechando… lá vem a bola.');
+    }
     function rodar() {
       if (calmo.matches) { pos = alvo; cam = [...camAlvo]; pintar(); aoMudar({ alvo, pos }); return; }
       if (!quadro) quadro = requestAnimationFrame(passo);
@@ -122,15 +130,17 @@
     pintar();
 
     return {
-      alternar() { fechaEm = 0; irAlvo(alvo ? 0 : 1); },
+      alternar() { fechaEm = 0; bolaEspera = false; irAlvo(alvo ? 0 : 1); },
       raiox(sim) { svg.classList.toggle('raiox', sim); },
       noite(sim) { svg.classList.toggle('noite', sim); },
       camera(c) { camAlvo = [...c]; rodar(); },
       bola() {
-        if (bola !== null) return;
+        if (bola !== null || bolaEspera) return;
         if (calmo.matches) { irAlvo(1, 'Se algo cruza o sensor, o portão volta a abrir.'); return; }
-        // Começa aberto e fechando, para a bola cruzar no meio do caminho.
-        pos = Math.max(pos, 0.95); bola = 180; el.feixe.setAttribute('opacity', 1); irAlvo(0, 'Fechando… lá vem a bola.');
+        fechaEm = 0;
+        if (pos === 1) { lancar(); return; }
+        // Fechado: abre primeiro, e a bola entra quando ele começa a fechar.
+        bolaEspera = true; irAlvo(1, 'Abrindo para o teste…');
       },
       foco(nome) {
         const f = FOCOS[nome];

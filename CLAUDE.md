@@ -20,4 +20,8 @@ Deploy: GitHub Pages publishes the root of `main` at https://eo-mathss.github.io
 - `js/config.js` (`window.SITE`) holds business data. In the HTML, `data-zap="message"` turns a link into a WhatsApp link, and `data-se="key"` hides an element while that config key is empty (its value goes into `[data-valor-site]`).
 - `js/cena.js` exposes `criarCena(svg, opts)`, the SVG house with the sliding gate. It is instantiated twice: the hero (driven by the remote control) and the parts section (driven by `foco(name)`, which moves the camera by animating `viewBox`). The gate slides behind the wall; the "raio-x" class fades the wall to reveal the motor. Part positions live in `FOCOS`, whose keys must match `PECAS` in `main.js`.
 - `js/monte.js` redraws the gate from the form state on each input and rebuilds the WhatsApp message. The open/close animation is CSS (`.corre` / `.sobe`).
+- On screens up to 860px, `.monte-resultado` becomes `display: contents` so `.previa` (the drawing) can stick to the top while the form scrolls; `.envio` goes after the form.
+- Do not use CSS `filter` on elements inside the SVGs (Safari support is unreliable); night mode uses the `.escuro` overlay, which must match the night sky colour.
+- `img/compartilhar.png` (WhatsApp link preview) is a static screenshot of the scene: regenerate it if the name, phone or logo changes. The phone is also hard-coded in the JSON-LD and `<noscript>` of `index.html`.
+- Bump the `?v=` query in `index.html` when CSS or JS changes.
 - All animation must respect `prefers-reduced-motion`; `cena.js` jumps straight to the final state in that case.

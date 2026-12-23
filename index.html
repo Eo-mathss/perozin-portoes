@@ -11,14 +11,32 @@
   <meta property="og:url" content="https://eo-mathss.github.io/perozin-portoes/">
   <meta property="og:title" content="Perozin &amp; Martins | Motor de portão em Pompeia, SP">
   <meta property="og:description" content="Motor, peças, parte elétrica e instalação de portão. Orçamento pelo WhatsApp.">
+  <meta property="og:image" content="https://eo-mathss.github.io/perozin-portoes/img/compartilhar.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Electrician",
+    "name": "Perozin & Martins",
+    "url": "https://eo-mathss.github.io/perozin-portoes/",
+    "image": "https://eo-mathss.github.io/perozin-portoes/img/compartilhar.png",
+    "telephone": "+55 14 99624-6240",
+    "address": { "@type": "PostalAddress", "addressLocality": "Pompeia", "addressRegion": "SP", "addressCountry": "BR" },
+    "areaServed": "Pompeia"
+  }
+  </script>
   <meta name="theme-color" content="#18212b">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/icone.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@75..125,400..900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=2">
 </head>
 <body>
+  <noscript><p class="sem-js">Fale com a gente no WhatsApp: <a href="https://wa.me/5514996246240">(14) 99624-6240</a></p></noscript>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="i-zap" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3.500 20.500 4.800 16A8.800 8.800 0 1 1 8 19.200z"/><path fill="currentColor" d="M8.600 7.300c.4-.4 1-.3 1.200.2l.6 1.400c.1.300 0 .6-.2.900l-.5.600c.7 1.400 1.700 2.400 3.200 3.100l.7-.7c.2-.2.500-.3.800-.2l1.500.7c.4.200.6.700.3 1.100-.6 1.200-1.800 1.600-3 1.200-2.700-.8-4.700-2.800-5.500-5.400-.3-1.100 0-2.200.9-2.900z"/></symbol>
@@ -30,7 +48,7 @@
     <button id="btn-menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
     <nav id="menu" aria-label="Principal">
       <a href="#pecas">Peças</a><a href="#defeito">Deu defeito?</a><a href="#monte">Monte o seu</a><a href="#outros">Outros serviços</a><a href="#duvidas">Dúvidas</a>
-      <button type="button" id="btn-letra" aria-pressed="false" aria-label="Aumentar a letra do site">A+</button>
+      <button type="button" id="btn-letra" aria-pressed="false" title="Aumentar a letra do site">A+<span> Letra maior</span></button>
       <a class="zap" data-zap="">Pedir orçamento</a>
     </nav>
   </header>
@@ -40,7 +58,7 @@
       <div class="abertura-texto">
         <h1><span>Aperte o botão. </span><span>O portão faz o resto.</span></h1>
         <div>
-          <p class="empresa" data-se="empresa" hidden>É do <span data-valor-site></span>, que Pompeia já conhece.</p>
+          <p class="empresa" data-se="empresa" hidden><span data-valor-site></span>, que Pompeia já conhece, junto com o Martins.</p>
           <p>Motor, peças, parte elétrica e instalação para portão deslizante e basculante<span data-se="cidade" hidden> em <span data-valor-site></span></span>.<span data-se="marca" hidden> Trabalhamos com foco na linha <span data-valor-site></span>.</span></p>
           <a class="zap grande" data-zap=""><svg aria-hidden="true"><use href="#i-zap"/></svg>Pedir orçamento no WhatsApp</a>
         </div>
@@ -52,6 +70,7 @@
           <button type="button" data-controle="raiox" aria-pressed="false">Raio-x</button>
           <button type="button" data-controle="bola">Jogar bola</button>
           <button type="button" data-controle="noite" aria-pressed="false">Noite</button>
+          <button type="button" data-controle="som" aria-pressed="false">Som</button>
           <p id="estado" aria-live="polite">Portão fechado.</p>
         </div>
       </div>
@@ -77,7 +96,7 @@
 
     <section class="monte" id="monte">
       <h2>Monte o seu portão</h2>
-      <p class="sub">Escolha, veja abrir e mande para a gente fazer o orçamento.</p>
+      <p class="sub">Escolha, veja abrir e mande para a gente. Não sabe alguma coisa? Deixe como está, a gente confere no orçamento.</p>
       <div class="monte-area">
         <form id="monte-form" autocomplete="off">
           <fieldset><legend>Como ele abre</legend><div class="opcoes"><label><input type="radio" name="tipo" value="Deslizante" checked><span>Deslizante</span></label><label><input type="radio" name="tipo" value="Basculante"><span>Basculante</span></label></div></fieldset>
@@ -95,23 +114,26 @@
           <label class="campo" for="m-cidade">Sua cidade ou bairro (se quiser)<input id="m-cidade" name="cidade" type="text" maxlength="80"></label>
         </form>
         <div class="monte-resultado">
-          <svg id="planta" viewBox="0 0 600 380" role="img" aria-label="Desenho do portão que você montou"></svg>
-          <p id="cronometro"><strong>0,0</strong> s</p>
-          <p id="monte-dica" aria-live="polite"></p>
-          <div class="acoes"><button type="button" id="monte-testar">Abrir o portão</button><a class="zap grande" id="monte-enviar" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-zap"/></svg>Enviar no WhatsApp</a></div>
-          <small>Abre o WhatsApp com tudo escrito. As medidas e o tempo são só uma ideia: a velocidade real depende do motor, do tamanho e do peso do portão.</small>
+          <div class="previa">
+            <svg id="planta" viewBox="0 62 600 308" role="img" aria-label="Desenho do portão que você montou"></svg>
+            <div class="previa-acoes"><button type="button" id="monte-testar">Abrir o portão</button><p id="cronometro"><strong>0,0</strong> s</p></div>
+          </div>
+          <div class="envio">
+            <p id="monte-dica" aria-live="polite"></p>
+            <a class="zap grande" id="monte-enviar" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-zap"/></svg>Enviar no WhatsApp</a>
+            <small>Abre o WhatsApp com tudo escrito. Medidas e tempo são só uma ideia: a velocidade real depende do motor, do tamanho e do peso do portão.</small>
+          </div>
         </div>
       </div>
     </section>
 
     <section class="outros" id="outros">
-      <h2>O Perozin também faz</h2>
+      <h2>A gente também faz</h2>
       <p class="sub">Toque no serviço para pedir orçamento no WhatsApp.</p>
       <div class="servicos">
         <a data-zap="Olá! Preciso de instalação ou manutenção elétrica.">Elétrica e telefonia em geral</a>
         <a data-zap="Olá! Quero saber sobre interfone ou fechadura elétrica.">Interfones e fechaduras elétricas</a>
         <a data-zap="Olá! Quero saber sobre cerca elétrica.">Cercas elétricas</a>
-        <a data-zap="Olá! Quero limpeza e higienização de ar-condicionado.">Limpeza e higienização de ar-condicionado</a>
       </div>
     </section>
 
@@ -138,10 +160,11 @@
   <footer><span class="marca"><svg aria-hidden="true"><use href="#i-marca"/></svg><span data-nome>Perozin &amp; Martins</span></span><span data-se="empresa" hidden><span data-valor-site></span></span><span data-se="cidade" hidden><span data-valor-site></span></span></footer>
   <a class="zap flutua" data-zap="" aria-label="Falar no WhatsApp"><svg aria-hidden="true"><use href="#i-zap"/></svg><span>WhatsApp</span></a>
 
+  <!-- Ao mudar CSS ou JS, aumente o ?v= para o navegador não usar a versão antiga. -->
   <!-- Scripts comuns (sem type="module") para o site abrir também com dois cliques no arquivo. A ordem importa. -->
-  <script src="js/config.js"></script>
-  <script src="js/cena.js"></script>
-  <script src="js/main.js"></script>
-  <script src="js/monte.js"></script>
+  <script src="js/config.js?v=2"></script>
+  <script src="js/cena.js?v=2"></script>
+  <script src="js/main.js?v=2"></script>
+  <script src="js/monte.js?v=2"></script>
 </body>
 </html>
