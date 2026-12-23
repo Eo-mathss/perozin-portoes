@@ -103,7 +103,8 @@ sintomas.addEventListener('click', (e) => { const b = e.target.closest('button')
 diagnosticar(0);
 
 // ---------- mural de fotos: a lista é gerada sozinha a partir da pasta fotos/ ----------
-const fotos = window.FOTOS || [], mural = $('#fotos'), ampliar = $('#ampliar'), maisFotos = $('#mais-fotos');
+let fotos = [];
+const mural =$('#fotos'), ampliar = $('#ampliar'), maisFotos = $('#mais-fotos');
 const POR_VEZ = 9;
 let fotoAtual = 0;
 const dataBr = (d) => d.split('-').reverse().join('/');
@@ -125,9 +126,16 @@ function verFoto(i) {
   img.src = 'fotos/' + encodeURIComponent(f.arquivo); img.alt = f.legenda || 'Foto de serviço';
   $('p', ampliar).textContent = [f.legenda, dataBr(f.data)].filter(Boolean).join(' · ');
 }
-if (fotos.length) { $$('[data-mural]').forEach((e) => { e.hidden = false; }); maisDoMural(); }
+// O endereço muda a cada minuto, para foto nova aparecer logo e não ficar presa no cache.
+const listaFotos = document.createElement('script');
+listaFotos.src = 'fotos/lista.js?t=' + Math.floor(Date.now() / 60000);
+listaFotos.onload = () => {
+  fotos = window.FOTOS || [];
+  $$('[data-passo]', ampliar).forEach((b) => { b.hidden = fotos.length < 2; });
+  if (fotos.length) { $$('[data-mural]').forEach((e) => { e.hidden = false; }); maisDoMural(); }
+};
+document.head.append(listaFotos);
 maisFotos.addEventListener('click', maisDoMural);
-$$('[data-passo]', ampliar).forEach((b) => { b.hidden = fotos.length < 2; });
 ampliar.addEventListener('click', (e) => {
   const b = e.target.closest('button');
   if (e.target === ampliar || b?.hasAttribute('data-fechar')) ampliar.close();
