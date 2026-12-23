@@ -33,7 +33,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@75..125,400..900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=2">
+  <link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
   <noscript><p class="sem-js">Fale com a gente no WhatsApp: <a href="https://wa.me/5514996246240">(14) 99624-6240</a></p></noscript>
@@ -68,9 +68,7 @@
         <div class="remoto" role="group" aria-label="Controle do portão">
           <button type="button" class="principal" data-controle="abrir"><span>Abrir</span></button>
           <button type="button" data-controle="raiox" aria-pressed="false">Raio-x</button>
-          <button type="button" data-controle="bola">Jogar bola</button>
-          <button type="button" data-controle="noite" aria-pressed="false">Noite</button>
-          <button type="button" data-controle="som" aria-pressed="false">Som</button>
+          <button type="button" data-controle="bola">Testar sensor</button>
           <p id="estado" aria-live="polite">Portão fechado.</p>
         </div>
       </div>
@@ -105,11 +103,9 @@
             <div class="passo"><label for="m-largura">Largura <output data-valor="largura"></output></label><div><button type="button" data-menos="largura" aria-label="Diminuir largura">−</button><input id="m-largura" name="largura" type="range" min="2" max="8" step="0.25" value="3.5"><button type="button" data-mais="largura" aria-label="Aumentar largura">+</button></div></div>
             <div class="passo"><label for="m-altura">Altura <output data-valor="altura"></output></label><div><button type="button" data-menos="altura" aria-label="Diminuir altura">−</button><input id="m-altura" name="altura" type="range" min="1.5" max="3.5" step="0.1" value="2.3"><button type="button" data-mais="altura" aria-label="Aumentar altura">+</button></div></div>
           </fieldset>
-          <fieldset><legend>Modelo e cor</legend><div class="opcoes"><label><input type="radio" name="modelo" value="Ripado" checked><span>Ripado</span></label><label><input type="radio" name="modelo" value="Fechado"><span>Fechado</span></label><label><input type="radio" name="modelo" value="Grade"><span>Grade</span></label></div>
-            <div class="opcoes"><label><input type="radio" name="cor" value="Preto" checked><span><i style="--c:#1f2730"></i>Preto</span></label><label><input type="radio" name="cor" value="Cinza"><span><i style="--c:#8a969f"></i>Cinza</span></label><label><input type="radio" name="cor" value="Branco"><span><i style="--c:#fff"></i>Branco</span></label><label><input type="radio" name="cor" value="Madeira"><span><i style="--c:#a9683c"></i>Madeira</span></label></div></fieldset>
           <fieldset><legend>Hoje eu tenho</legend><div class="opcoes"><label><input type="radio" name="motor" value="Tenho o portão, falta o motor" checked><span>Portão sem motor</span></label><label><input type="radio" name="motor" value="Tenho motor e quero trocar"><span>Motor para trocar</span></label><label><input type="radio" name="motor" value="Ainda não tenho o portão"><span>Nem o portão</span></label></div></fieldset>
           <fieldset><legend>Onde vai ficar</legend><div class="opcoes"><label><input type="radio" name="uso" value="Casa" checked><span>Casa</span></label><label><input type="radio" name="uso" value="Prédio ou condomínio"><span>Prédio ou condomínio</span></label><label><input type="radio" name="uso" value="Empresa"><span>Empresa</span></label></div></fieldset>
-          <fieldset><legend>Quero também</legend><div class="opcoes"><label><input type="checkbox" name="extra" value="Sensor antiesmagamento" checked><span>Sensor antiesmagamento</span></label><label><input type="checkbox" name="extra" value="Luz de garagem"><span>Luz de garagem</span></label><label><input type="checkbox" name="extra" value="Abrir pelo celular"><span>Abrir pelo celular</span></label><label><input type="checkbox" name="extra" value="Parte elétrica"><span>Parte elétrica</span></label></div>
+          <fieldset><legend>Quero também</legend><div class="opcoes"><label><input type="checkbox" name="extra" value="Sensor antiesmagamento" checked><span>Sensor antiesmagamento</span></label><label><input type="checkbox" name="extra" value="Abrir pelo celular"><span>Abrir pelo celular</span></label><label><input type="checkbox" name="extra" value="Parte elétrica"><span>Parte elétrica</span></label></div>
             <div class="passo"><label for="m-controles">Controles <output data-valor="controles"></output></label><div><button type="button" data-menos="controles" aria-label="Menos controles">−</button><input id="m-controles" name="controles" type="range" min="1" max="10" value="2"><button type="button" data-mais="controles" aria-label="Mais controles">+</button></div></div></fieldset>
           <label class="campo" for="m-cidade">Sua cidade ou bairro (se quiser)<input id="m-cidade" name="cidade" type="text" maxlength="80"></label>
         </form>
@@ -133,7 +129,6 @@
       <div class="servicos">
         <a data-zap="Olá! Preciso de instalação ou manutenção elétrica.">Elétrica e telefonia em geral</a>
         <a data-zap="Olá! Quero saber sobre interfone ou fechadura elétrica.">Interfones e fechaduras elétricas</a>
-        <a data-zap="Olá! Quero saber sobre cerca elétrica.">Cercas elétricas</a>
       </div>
     </section>
 
@@ -162,9 +157,9 @@
 
   <!-- Ao mudar CSS ou JS, aumente o ?v= para o navegador não usar a versão antiga. -->
   <!-- Scripts comuns (sem type="module") para o site abrir também com dois cliques no arquivo. A ordem importa. -->
-  <script src="js/config.js?v=2"></script>
-  <script src="js/cena.js?v=2"></script>
-  <script src="js/main.js?v=2"></script>
-  <script src="js/monte.js?v=2"></script>
+  <script src="js/config.js?v=3"></script>
+  <script src="js/cena.js?v=3"></script>
+  <script src="js/main.js?v=3"></script>
+  <script src="js/monte.js?v=3"></script>
 </body>
 </html>

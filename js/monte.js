@@ -7,16 +7,13 @@
 
   const escolhas = () => {
     const d = new FormData(form);
-    return { tipo: d.get('tipo'), modelo: d.get('modelo'), cor: d.get('cor'), l: +d.get('largura'), a: +d.get('altura'),
+    return { tipo: d.get('tipo'), l: +d.get('largura'), a: +d.get('altura'),
       uso: d.get('uso'), tempo: +d.get('tempo'), motor: d.get('motor'), controles: +d.get('controles'), extras: d.getAll('extra'), cidade: d.get('cidade').trim() };
   };
 
-  function folha({ modelo, cor }, w, h) {
-    const cores = { Preto: ['#1f2730', '#3a4652'], Branco: ['#c9d0d6', '#fff'], Madeira: ['#6d4023', '#a9683c'], Cinza: ['#5b6670', '#8a969f'] }[cor];
-    let r = `<rect width="${w}" height="${h}" fill="${modelo === 'Grade' ? 'none' : cores[0]}" stroke="${cores[0]}" stroke-width="7"/>`;
-    if (modelo === 'Grade') for (let x = 14; x < w - 4; x += 14) r += `<path d="M${x} 0v${h}" stroke="${cores[0]}" stroke-width="4"/>`;
-    if (modelo === 'Ripado') for (let y = 6; y < h - 8; y += 15) r += `<rect x="6" y="${y}" width="${w - 12}" height="11" fill="${cores[1]}"/>`;
-    if (modelo === 'Fechado') for (let x = 6; x < w - 8; x += 22) r += `<rect x="${x}" y="6" width="${Math.min(20, w - 6 - x)}" height="${h - 12}" fill="${cores[1]}"/>`;
+  function folha(w, h) {
+    let r = `<rect width="${w}" height="${h}" fill="#262f39" stroke="#262f39" stroke-width="7"/>`;
+    for (let y = 6; y < h - 8; y += 15) r += `<rect x="6" y="${y}" width="${w - 12}" height="${Math.min(11, h - 6 - y)}" fill="#46525f"/>`;
     return r;
   }
 
@@ -26,8 +23,7 @@
     const w = s.l * e, h = s.a * e, chao = 310, x = desl ? (600 - 2 * w) / 2 : (600 - w) / 2, y = chao - h, tem = (n) => s.extras.includes(n);
     svg.innerHTML = `
       <rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#4b5661"/><path d="M${x} ${chao - 16}h${w}v16h-${w}z" fill="#68747f"/>
-      ${tem('Luz de garagem') ? `<path d="M${x + w / 2} ${y}l${w * 0.42} ${h}h-${w * 0.84}z" fill="#ffe39a" opacity=".5"/>` : ''}
-      <g class="folha ${desl ? 'corre' : 'sobe'}" style="--w:${w}px;transform-origin:${x}px ${y}px"><g transform="translate(${x} ${y})">${folha(s, w, h)}</g></g>
+      <g class="folha ${desl ? 'corre' : 'sobe'}" style="--w:${w}px;transform-origin:${x}px ${y}px"><g transform="translate(${x} ${y})">${folha(w, h)}</g></g>
       <path d="M-900 ${y - 12}H${x}v${h + 12}H-900zM${x + w} ${y - 12}H1500v${h + 12}H${x + w}z" fill="#d9774e" ${desl ? 'fill-opacity=".86"' : ''}/>
       <path d="M-900 ${y - 20}H${x}v10H-900zM${x + w} ${y - 20}H1500v10H${x + w}z" fill="#f7efe2"/>${desl ? '' : `<path d="M${x} ${y - 20}h${w}v20h-${w}z" fill="#f7efe2"/>`}
       <path d="M-900 ${chao}h2400v300H-900z" fill="#c9cdd1"/>
@@ -56,7 +52,7 @@
   }
 
   function mensagem(s = escolhas()) {
-    const linhas = ['Olá! Montei uma ideia de portão no site e gostaria de um orçamento:', `• Portão: ${s.tipo}, ${s.modelo.toLowerCase()}, ${s.cor.toLowerCase()}`,
+    const linhas = ['Olá! Montei uma ideia de portão no site e gostaria de um orçamento:', `• Portão: ${s.tipo}`,
       `• Tamanho: ${metros(s.l)} de largura x ${metros(s.a)} de altura`, `• Tempo para abrir: cerca de ${s.tempo} segundos`, `• Onde: ${s.uso}`, `• Situação: ${s.motor}`, `• Controles: ${s.controles}`, `• Extras: ${s.extras.join(', ') || 'nenhum'}`];
     if (s.cidade) linhas.push(`• Cidade ou bairro: ${s.cidade}`);
     document.querySelector('#monte-enviar').href = window.linkZap(linhas.join('\n'));

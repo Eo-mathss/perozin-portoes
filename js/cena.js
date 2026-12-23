@@ -73,11 +73,9 @@
     <g fill="#10181f"><rect x="409" y="315" width="11" height="20" rx="3"/><rect x="800" y="315" width="11" height="20" rx="3"/></g><circle cx="417" cy="325" r="2.500" fill="#ff2d3f"/><circle cx="803" cy="325" r="2.500" fill="#ff2d3f"/>
     <g data-p="bola" transform="translate(-60 372)"><g data-p="giro"><circle r="19" fill="#fff" stroke="#18212b" stroke-width="2"/><path d="M0-8 8-2 5 7h-10l-3-9z" fill="#18212b"/><path d="M0-8v-11M8-2l10-4M5 7l6 9M-5 7l-6 9M-8-2l-10-4" stroke="#18212b" stroke-width="2"/></g></g>
   </g>
-  <path class="escuro" d="M-900-900h3200v2200H-900z"/>
-  <g class="luzes"><circle cx="405" cy="124" r="70" fill="#ffd76a" opacity=".28"/><circle cx="815" cy="124" r="70" fill="#ffd76a" opacity=".28"/><path d="M880 88h110v50H880zM400 88h110v50H400z" fill="#ffe39a"/><g fill="#fff3c4"><circle cx="405" cy="122" r="9"/><circle cx="815" cy="122" r="9"/></g></g>
   <g data-p="anel" fill="none" stroke="#ffc81a" stroke-width="3.500"></g>`;
 
-  window.criarCena = (svg, { camera, aoMudar = () => {}, aoParar = () => {} }) => {
+  window.criarCena = (svg, { camera, aoMudar = () => {} }) => {
     svg.innerHTML = desenho();
     const p = (n) => svg.querySelector(`[data-p=${n}]`);
     const el = Object.fromEntries(['portao', 'pinhao', 'bola', 'giro', 'feixe', 'anel'].map((n) => [n, p(n)]));
@@ -100,7 +98,6 @@
         pos = Math.abs(alvo - pos) <= Math.abs(d) ? alvo : pos + d;
         // No meio do teste da bola, o recado do sensor continua na tela.
         if (pos === alvo && bola === null && !fechaEm) aoMudar({ alvo, pos });
-        if (pos === alvo) aoParar();
         if (pos === 1 && bolaEspera) lancar();
         vivo = true;
       }
@@ -132,7 +129,6 @@
     return {
       alternar() { fechaEm = 0; bolaEspera = false; irAlvo(alvo ? 0 : 1); },
       raiox(sim) { svg.classList.toggle('raiox', sim); },
-      noite(sim) { svg.classList.toggle('noite', sim); },
       camera(c) { camAlvo = [...c]; rodar(); },
       bola() {
         if (bola !== null || bolaEspera) return;
