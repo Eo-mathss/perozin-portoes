@@ -52,6 +52,19 @@ main > section:not(.abertura) { padding: var(--secao) var(--margem); }
 .abertura p { font-size: 1.15rem; max-width: 46ch; }
 .abertura .empresa { margin-bottom: .5rem; font-size: 1.4rem; font-weight: 750; line-height: 1.25; max-width: none; text-wrap: balance; }
 .abertura .zap { margin-top: 1.1rem; }
+/* Novidades: faixa fina no topo; em tela larga vira um cartão no canto direito. */
+.abertura { position: relative; }
+.novidade { display: flex; align-items: center; gap: .9rem; padding: .6rem var(--margem); background: #fff; color: var(--tinta); text-decoration: none; line-height: 1.25; }
+.novidade img { width: 60px; height: 60px; flex: none; object-fit: cover; border-radius: 8px; }
+.novidade > span { display: grid; min-width: 0; }
+.novidade strong { color: #b51c16; }
+#novidade-legenda { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; overflow-wrap: anywhere; font-weight: 700; }
+.novidade small { text-decoration: underline; }
+@media (min-width: 1400px) {
+  .novidade { position: absolute; z-index: 4; top: 1.3rem; right: var(--margem); width: 205px; flex-direction: column; align-items: stretch; gap: .5rem; padding: .6rem .6rem .7rem; border-radius: 12px; box-shadow: 0 10px 24px #0004; }
+  .novidade img { width: 100%; height: 130px; }
+  .com-novidade .abertura-texto { gap: 1.5rem 2.5rem; padding-right: calc(var(--margem) + 235px); }
+}
 .rua { position: relative; }
 #cena-topo { width: 100%; height: clamp(300px, 30.7vw, 640px); }
 [data-p=muro] { transition: opacity .5s; }

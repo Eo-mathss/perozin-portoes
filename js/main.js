@@ -132,7 +132,15 @@ listaFotos.src = 'fotos/lista.js?t=' + Math.floor(Date.now() / 60000);
 listaFotos.onload = () => {
   fotos = window.FOTOS || [];
   $$('[data-passo]', ampliar).forEach((b) => { b.hidden = fotos.length < 2; });
-  if (fotos.length) { $$('[data-mural]').forEach((e) => { e.hidden = false; }); maisDoMural(); }
+  if (!fotos.length) return;
+  $$('[data-mural]').forEach((e) => { e.hidden = false; });
+  maisDoMural();
+  // A foto mais recente vira o cartão de novidades da abertura.
+  const nova = $('#novidade');
+  $('img', nova).src = 'fotos/' + encodeURIComponent(fotos[0].arquivo);
+  $('#novidade-legenda').textContent = fotos[0].legenda || 'Serviço de ' + dataBr(fotos[0].data);
+  nova.hidden = false;
+  $('.abertura').classList.add('com-novidade');
 };
 document.head.append(listaFotos);
 maisFotos.addEventListener('click', maisDoMural);
