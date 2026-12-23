@@ -8,10 +8,10 @@
 
   // Câmeras [x, y, largura, altura] e onde fica o anel amarelo de cada peça [x, y, raio].
   const FOCOS = {
-    motores: { cam: [745, 195, 280, 210], anel: [881, 332, 62] },
-    placas: { cam: [830, 268, 140, 105], anel: [907, 335, 27] },
+    motores: { cam: [745, 195, 280, 210], anel: [881, 326, 64] },
+    placas: { cam: [830, 276, 140, 105], anel: [907, 343, 27] },
     sensores: { cam: [390, 95, 440, 330], anel: [[414, 325, 17], [806, 325, 17]] },
-    fim: { cam: [800, 240, 160, 120], anel: [[908, 288, 15], [886, 286, 9]] },
+    fim: { cam: [800, 240, 160, 120], anel: [[908, 288, 15], [886, 306, 9]] },
     controles: { cam: [830, 165, 280, 210], anel: [1010, 262, 44] },
     pecas: { cam: [780, 255, 160, 120], anel: [858, 306, 26] },
     eletrica: { cam: [850, 150, 360, 270], anel: [1130, 232, 42] },
@@ -42,24 +42,24 @@
       <path d="M420 172h386v192H420z" fill="#262f39"/>
       <g fill="#46525f">${faixa(9, (i) => `<rect x="428" y="${179 + i * 20.3}" width="370" height="15" rx="1.500"/>`)}</g>
       <path d="M806 350h88v14h-88zM806 172h12L894 350h-14z" fill="#262f39"/>
-      <g class="so-raiox"><path d="M420 289h476v8H420z" fill="#dfe5ea"/>
-      <path d="${faixa(59, (i) => `M${421 + i * 8} 297h5l-1 4h-3z`)}" fill="#dfe5ea"/>
-      <rect x="428" y="281" width="12" height="8" fill="#e5383b"/><rect x="880" y="281" width="12" height="8" fill="#e5383b"/></g>
       <circle cx="450" cy="364" r="7" fill="#9aa5af"/><circle cx="780" cy="364" r="7" fill="#9aa5af"/>
     </g>
 
     <g data-p="miolo">
       <path d="M930 350h200V262" fill="none" stroke="#ff8a1f" stroke-width="5"/>
       <rect x="1104" y="206" width="52" height="58" rx="5" fill="#eef1f3" stroke="#8e99a3" stroke-width="2"/><g fill="#29333e"><rect x="1112" y="220" width="10" height="26" rx="2"/><rect x="1125" y="220" width="10" height="26" rx="2"/><rect x="1138" y="220" width="10" height="26" rx="2"/></g><path d="M1115 224h4v8h-4zM1128 224h4v8h-4zM1141 224h4v8h-4z" fill="#ffc81a"/>
-      <path d="M824 364h116v8H824z" fill="#69747e"/><path d="M832 326q0-12 12-12h74q14 0 14 14v36H832z" fill="#eef1f3"/><path d="M832 340h100v24H832z" fill="#ffc81a"/>
-      <rect x="886" y="318" width="42" height="35" rx="3" fill="#29333e"/>
-      <g><rect x="889" y="321" width="36" height="29" fill="#16855b"/><rect x="893" y="325" width="9" height="9" fill="#10181f"/><circle cx="910" cy="329" r="4" fill="#cdd5db"/><path d="M893 341h22v5h-22z" fill="#5fb7ff"/><rect x="917" y="325" width="5" height="12" fill="#f4f6f7"/><circle data-p="led" cx="920" cy="343" r="2" fill="#7dff9b"/></g>
+      <path d="M824 364h116v8H824z" fill="#69747e"/><rect x="840" y="284" width="36" height="34" rx="8" fill="#cfd6db"/><path d="M832 326q0-12 12-12h74q14 0 14 14v36H832z" fill="#eef1f3"/><path d="M832 340h100v24H832z" fill="#ffc81a"/>
+      <rect x="886" y="326" width="42" height="35" rx="3" fill="#29333e"/>
+      <g transform="translate(0 8)"><rect x="889" y="321" width="36" height="29" fill="#16855b"/><rect x="893" y="325" width="9" height="9" fill="#10181f"/><circle cx="910" cy="329" r="4" fill="#cdd5db"/><path d="M893 341h22v5h-22z" fill="#5fb7ff"/><rect x="917" y="325" width="5" height="12" fill="#f4f6f7"/><circle data-p="led" cx="920" cy="343" r="2" fill="#7dff9b"/></g>
       <rect x="899" y="283" width="18" height="10" rx="2" fill="#10181f"/><path d="M908 293v24" stroke="#10181f" stroke-width="3"/>
-      <g transform="translate(858 314)"><g data-p="pinhao"><circle r="11" fill="#8c98a3"/>${faixa(12, (i) => `<rect x="-2" y="-15" width="4" height="6" fill="#8c98a3" transform="rotate(${i * 30})"/>`)}<circle r="4" fill="#29333e"/><circle cx="0" cy="-7.500" r="1.800" fill="#29333e"/></g></g>
+      <g transform="translate(858 300)"><g data-p="pinhao"><circle r="11" fill="#8c98a3"/>${faixa(12, (i) => `<rect x="-1.500" y="-15" width="3" height="6" fill="#8c98a3" transform="rotate(${i * 30})"/>`)}<circle r="4" fill="#29333e"/><circle cx="0" cy="-7.500" r="1.800" fill="#29333e"/></g></g>
       <path d="M926 316v-34" stroke="#10181f" stroke-width="2"/>
       <g fill="none" stroke="#1f78e0" stroke-width="3" stroke-linecap="round"><path d="M938 272q8 9 0 18M947 266q13 15 0 30M956 260q18 21 0 42"/></g>
       <g transform="rotate(14 1010 262)"><rect x="992" y="232" width="36" height="60" rx="11" fill="#10181f"/><circle cx="1010" cy="250" r="8" fill="#ffc81a"/><circle cx="1010" cy="272" r="6" fill="#5c6975"/></g>
     </g>
+
+    <!-- A cremalheira anda com o portão e passa por baixo da engrenagem, com os dentes para cima. -->
+    <g data-p="cremalheira"><g class="so-raiox"><path d="M420 315h476v8H420z" fill="#aab5be"/><path d="${faixa(72, (i) => `M${(421 + i * 6.545).toFixed(2)} 315h3.300l-.7-5h-1.900z`)}" fill="#aab5be"/><rect x="428" y="302" width="12" height="9" fill="#e5383b"/><rect x="880" y="302" width="12" height="9" fill="#e5383b"/></g></g>
 
     <g data-p="muro">
       <path d="M0 158h394v212H0zM826 158h574v212H826z" fill="#d9774e"/><path d="M0 336h394v34H0zM826 336h574v34H826z" fill="#a95431"/>
@@ -78,12 +78,13 @@
   window.criarCena = (svg, { camera, aoMudar = () => {} }) => {
     svg.innerHTML = desenho();
     const p = (n) => svg.querySelector(`[data-p=${n}]`);
-    const el = Object.fromEntries(['portao', 'pinhao', 'bola', 'giro', 'feixe', 'anel'].map((n) => [n, p(n)]));
+    const el = Object.fromEntries(['portao', 'cremalheira', 'pinhao', 'bola', 'giro', 'feixe', 'anel'].map((n) => [n, p(n)]));
     let pos = 0, alvo = 0, bola = null, bolaEspera = false, fechaEm = 0, cam = [...camera], camAlvo = [...camera], antes = 0, quadro = 0;
 
     const pintar = () => {
       el.portao.setAttribute('transform', `translate(${pos * CURSO} 0)`);
-      el.pinhao.setAttribute('transform', `rotate(${pos * CURSO * 4.6})`);
+      el.cremalheira.setAttribute('transform', `translate(${pos * CURSO} 0)`);
+      el.pinhao.setAttribute('transform', `rotate(${-pos * CURSO * 4.58})`);
       el.bola.setAttribute('transform', `translate(${bola ?? -60} 372)`);
       el.giro.setAttribute('transform', `rotate(${(bola ?? 0) * 3})`);
       svg.setAttribute('viewBox', cam.join(' '));
