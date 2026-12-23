@@ -104,22 +104,33 @@ diagnosticar(0);
 
 // ---------- mural de fotos: a lista é gerada sozinha a partir da pasta fotos/ ----------
 let fotos = [];
-const mural =$('#fotos'), ampliar = $('#ampliar'), maisFotos = $('#mais-fotos');
-const POR_VEZ = 9;
+const mural = $('#fotos'), ampliar = $('#ampliar'), setas = $('.setas');
 let fotoAtual = 0;
 const dataBr = (d) => d.split('-').reverse().join('/');
-function maisDoMural() {
-  const inicio = mural.children.length;
-  fotos.slice(inicio, inicio + POR_VEZ).forEach((f, i) => {
+// Uma fileira só, que desliza. As fotos fora da tela carregam só quando chegam perto.
+function montarMural() {
+  fotos.forEach((f, i) => {
     const fig = document.createElement('figure'), bt = document.createElement('button'), img = new Image(), leg = document.createElement('figcaption'), dia = document.createElement('small');
     bt.type = 'button'; bt.setAttribute('aria-label', 'Ampliar foto: ' + (f.legenda || 'serviço de ' + dataBr(f.data)));
     img.alt = ''; img.loading = 'lazy'; img.decoding = 'async'; img.width = f.largura; img.height = f.altura; img.src = 'fotos/' + encodeURIComponent(f.arquivo);
     leg.textContent = f.legenda; dia.textContent = dataBr(f.data); leg.append(dia);
     bt.append(img); fig.append(bt, leg); mural.append(fig);
-    bt.addEventListener('click', () => { verFoto(inicio + i); ampliar.showModal(); });
+    bt.addEventListener('click', () => { verFoto(i); ampliar.showModal(); });
   });
-  maisFotos.hidden = mural.children.length >= fotos.length;
+  conferirSetas();
 }
+function conferirSetas() {
+  const sobra = mural.scrollWidth - mural.clientWidth;
+  setas.hidden = sobra < 4;
+  $('[data-desliza="-1"]', setas).disabled = mural.scrollLeft < 4;
+  $('[data-desliza="1"]', setas).disabled = mural.scrollLeft > sobra - 4;
+}
+setas.addEventListener('click', (e) => {
+  const b = e.target.closest('button');
+  if (b) mural.scrollBy({ left: +b.dataset.desliza * mural.clientWidth * 0.8 });
+});
+mural.addEventListener('scroll', conferirSetas, { passive: true });
+addEventListener('resize', conferirSetas);
 function verFoto(i) {
   fotoAtual = (i + fotos.length) % fotos.length;
   const f = fotos[fotoAtual], img = $('img', ampliar);
@@ -134,7 +145,7 @@ listaFotos.onload = () => {
   $$('[data-passo]', ampliar).forEach((b) => { b.hidden = fotos.length < 2; });
   if (!fotos.length) return;
   $$('[data-mural]').forEach((e) => { e.hidden = false; });
-  maisDoMural();
+  montarMural();
   // A foto mais recente vira o cartão de novidades da abertura.
   const nova = $('#novidade');
   $('img', nova).src = 'fotos/' + encodeURIComponent(fotos[0].arquivo);
@@ -143,7 +154,6 @@ listaFotos.onload = () => {
   $('.abertura').classList.add('com-novidade');
 };
 document.head.append(listaFotos);
-maisFotos.addEventListener('click', maisDoMural);
 ampliar.addEventListener('click', (e) => {
   const b = e.target.closest('button');
   if (e.target === ampliar || b?.hasAttribute('data-fechar')) ampliar.close();
