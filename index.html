@@ -16,14 +16,14 @@
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="i-zap" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3.500 20.500 4.800 16A8.800 8.800 0 1 1 8 19.200z"/><path fill="currentColor" d="M8.600 7.300c.4-.4 1-.3 1.200.2l.6 1.400c.1.300 0 .6-.2.900l-.5.600c.7 1.400 1.700 2.400 3.200 3.100l.7-.7c.2-.2.500-.3.800-.2l1.500.7c.4.200.6.700.3 1.100-.6 1.200-1.800 1.600-3 1.200-2.700-.8-4.700-2.800-5.500-5.400-.3-1.100 0-2.200.9-2.900z"/></symbol>
-    <symbol id="i-marca" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#ffc81a"/><path fill-rule="evenodd" d="M7 46V16h11a9.500 9.500 0 0 1 0 19h-4v11zM14 22.500v6h3.500a3 3 0 0 0 0-6zM31 46V16h7l6.500 10L51 16h7v30h-7V28l-6.500 9.500L38 28v18z" fill="#18212b"/><path d="M8 53h48" stroke="#18212b" stroke-width="4"/></symbol>
+    <symbol id="i-marca" viewBox="8 0 48 64"><path d="M43 3 17 30h11L14 44h12l-8 18 31-27H37l12-15H36z" fill="#ffc81a" stroke="#d3261f" stroke-width="3" stroke-linejoin="round"/></symbol>
   </svg>
 
   <header class="barra">
     <a class="marca" href="#conteudo"><svg aria-hidden="true"><use href="#i-marca"/></svg><span data-nome>Perozin &amp; Martins</span></a>
     <button id="btn-menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
     <nav id="menu" aria-label="Principal">
-      <a href="#pecas">Peças</a><a href="#defeito">Deu defeito?</a><a href="#monte">Monte o seu</a><a href="#duvidas">Dúvidas</a>
+      <a href="#pecas">Peças</a><a href="#defeito">Deu defeito?</a><a href="#monte">Monte o seu</a><a href="#outros">Outros serviços</a><a href="#duvidas">Dúvidas</a>
       <button type="button" id="btn-letra" aria-pressed="false" aria-label="Aumentar a letra do site">A+</button>
       <a class="zap" data-zap="">Pedir orçamento</a>
     </nav>
@@ -95,6 +95,17 @@
           <div class="acoes"><button type="button" id="monte-testar">Abrir o portão</button><a class="zap grande" id="monte-enviar" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-zap"/></svg>Enviar no WhatsApp</a></div>
           <small>Abre o WhatsApp com tudo escrito. As medidas e o tempo são só uma ideia: a velocidade real depende do motor, do tamanho e do peso do portão.</small>
         </div>
+      </div>
+    </section>
+
+    <section class="outros" id="outros">
+      <h2>O Perozin também faz</h2>
+      <p class="sub">Toque no serviço para pedir orçamento no WhatsApp.</p>
+      <div class="servicos">
+        <a data-zap="Olá! Preciso de instalação ou manutenção elétrica.">Elétrica e telefonia em geral</a>
+        <a data-zap="Olá! Quero saber sobre interfone ou fechadura elétrica.">Interfones e fechaduras elétricas</a>
+        <a data-zap="Olá! Quero saber sobre cerca elétrica.">Cercas elétricas</a>
+        <a data-zap="Olá! Quero limpeza e higienização de ar-condicionado.">Limpeza e higienização de ar-condicionado</a>
       </div>
     </section>
 

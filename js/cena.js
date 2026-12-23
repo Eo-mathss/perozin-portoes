@@ -18,6 +18,12 @@
     instalacao: { cam: [500, 65, 480, 360], anel: [] },
   };
 
+  // Placa no muro, como o adesivo do Perozin. O telefone vem do config.js.
+  const fone = (window.SITE.whatsapp || '').replace(/^55(\d\d)(\d{5})(\d{4})$/, '($1) $2-$3');
+  const placa = `<g transform="translate(62 186)"><rect width="226" height="128" rx="4" fill="#fff"/><path d="M5 5h216v118H5z" fill="#c9cbd6"/><path d="M5 88q90-10 216 4v31H5z" fill="#ffc81a"/><path d="M5 86q90-10 216 5v4Q95 82 5 92z" fill="#d3261f"/>
+    <path transform="translate(2 8) scale(1.12)" d="M43 3 17 30h11L14 44h12l-8 18 31-27H37l12-15H36z" fill="#ffc81a" stroke="#d3261f" stroke-width="2.500" stroke-linejoin="round"/>
+    <g fill="#18212b" font-weight="800"><text x="62" y="44" font-size="35" textLength="150" lengthAdjust="spacingAndGlyphs">PEROZIN</text><text x="63" y="60" font-size="11.500" font-weight="700" textLength="148" lengthAdjust="spacing">INSTALAÇÕES ELÉTRICAS</text><text x="137" y="77" font-size="13" text-anchor="middle">POMPEIA-SP</text><text x="113" y="116" font-size="22" text-anchor="middle">${fone}</text></g></g>`;
+
   const desenho = () => `
   <g class="mundo">
     <g><path d="M184 110h16v260h-16zM1226 110h16v260h-16z" fill="#76503a"/><circle cx="180" cy="110" r="72" fill="#3f8f5c"/><circle cx="235" cy="85" r="60" fill="#57a86f"/><circle cx="1205" cy="105" r="66" fill="#57a86f"/><circle cx="1262" cy="122" r="54" fill="#3f8f5c"/></g>
@@ -59,6 +65,7 @@
       <path d="M0 158h394v212H0zM826 158h574v212H826z" fill="#d9774e"/><path d="M0 336h394v34H0zM826 336h574v34H826z" fill="#a95431"/>
       <path d="M0 148h394v13H0zM826 148h574v13H826z" fill="#f7efe2"/>
       <path d="M390 138h30v232h-30zM800 138h30v232h-30z" fill="#f7efe2"/><path d="M385 128h40v11h-40zM795 128h40v11h-40z" fill="#b4482f"/>
+      ${placa}
       <rect x="318" y="206" width="50" height="30" rx="4" fill="#18212b"/><text x="343" y="228" text-anchor="middle" font-size="20" font-weight="700" fill="#fff">214</text>
       <g fill="#3f8f5c"><circle cx="60" cy="352" r="26"/><circle cx="96" cy="358" r="20"/><circle cx="1330" cy="352" r="26"/><circle cx="1294" cy="358" r="20"/></g>
     </g>

@@ -25,7 +25,7 @@ main > section:not(.abertura) { padding: var(--secao) var(--margem); }
 
 .barra { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; padding: .6rem var(--margem); background: var(--tinta); color: #fff; }
 .marca { display: inline-flex; align-items: center; gap: .6rem; font-weight: 900; font-stretch: 112%; font-size: 1.4rem; text-decoration: none; }
-.marca svg { width: 42px; height: 42px; flex: none; }
+.marca svg { width: 32px; height: 42px; flex: none; }
 @media (max-width: 480px) { .marca { font-size: 1.15rem; font-stretch: 95%; line-height: 1.1; } }
 #menu { display: flex; align-items: center; gap: 1.6rem; margin-left: auto; }
 #menu a:not(.zap) { text-decoration: none; font-weight: 600; padding: .6rem 0; }
@@ -129,7 +129,12 @@ legend { padding: 0; margin-bottom: .6rem; font-weight: 700; font-size: 1.15rem;
 .duvidas details { border-bottom: 1px solid var(--linha); }
 .duvidas summary { padding: 1.1rem 0; font-size: 1.25rem; font-weight: 650; cursor: pointer; }
 .duvidas details p { padding: 0 0 1.3rem; max-width: 62ch; }
-.contato { background: var(--cimento); }
+.outros { background: var(--cimento); }
+.servicos { display: grid; grid-template-columns: repeat(4, 1fr); gap: .8rem; margin-top: 2rem; }
+.servicos a { display: grid; place-content: center; min-height: 110px; padding: 1rem 1.4rem; border: 3px solid var(--tinta); border-radius: 28px; background: var(--tinta); color: #fff; font-size: 1.2rem; font-weight: 700; line-height: 1.25; text-align: center; text-decoration: none; text-wrap: balance; }
+.servicos a:nth-child(even) { background: var(--sinal); color: var(--tinta); }
+.servicos a:hover { text-decoration: underline; }
+.contato { background: var(--sinal); border-top: 10px solid #d3261f; }
 .contato p { margin: 1rem 0 1.6rem; font-size: 1.2rem; max-width: 48ch; }
 #insta { display: inline-block; margin: 1rem; font-weight: 600; }
 footer { display: flex; flex-wrap: wrap; gap: .8rem 2.5rem; align-items: center; padding: 1.8rem var(--margem); background: var(--tinta); color: #fff; }
@@ -144,9 +149,12 @@ footer { display: flex; flex-wrap: wrap; gap: .8rem 2.5rem; align-items: center;
   .abertura-texto, .vitrine, .defeito-area, .monte-area, .duvidas { grid-template-columns: minmax(0, 1fr); }
   #cena-pecas { height: auto; aspect-ratio: 4 / 3; }
   .monte-resultado { position: static; }
+  .servicos { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 760px) {
   .remoto { position: static; width: auto; border-radius: 0; box-shadow: none; padding: 1rem var(--margem); }
   #estado { min-height: 1.5em; }
+  .servicos { grid-template-columns: 1fr; }
+  .servicos a { min-height: 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }
