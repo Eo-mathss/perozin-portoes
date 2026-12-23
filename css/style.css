@@ -88,9 +88,9 @@ main > section:not(.abertura) { padding: var(--secao) var(--margem); }
 #sintomas button:hover { background: var(--cimento); }
 #sintomas button[aria-pressed=true] { background: var(--tinta); color: #fff; }
 #laudo { padding: clamp(1.4rem, 3vw, 2.4rem); background: var(--cimento); border-radius: 14px; }
-#laudo dt { margin-top: 1.2rem; font-weight: 700; color: var(--tinta-2); }
-#laudo dd { font-size: 1.2rem; }
-#laudo .zap { margin: 1.6rem 0 1rem; }
+#laudo .dica { margin-top: .8rem; font-size: 1.2rem; }
+.aviso { margin: 1.5rem 0; padding: 1.1rem 1.3rem; border: 3px solid #d3261f; border-radius: 10px; background: #fff; }
+.aviso strong { display: block; margin-bottom: .3rem; color: #b51c16; font-size: 1.25rem; line-height: 1.25; }
 
 .monte { background: var(--sinal); }
 .monte-area { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(1.5rem, 4vw, 4rem); margin-top: 2.2rem; align-items: start; }

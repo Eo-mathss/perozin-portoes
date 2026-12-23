@@ -51,11 +51,11 @@ $('.remoto').addEventListener('click', (e) => {
 // ---------- peças ----------
 const PECAS = {
   motores: ['Motores', 'Para portão deslizante e basculante.', 'O motor certo depende do peso do portão e de quantas vezes ele abre por dia. Diga o que você tem e a gente indica.', 'Quero saber sobre motor para portão.'],
-  placas: ['Placas', 'A placa é o cérebro do motor.', 'Recebe o sinal do controle e manda abrir, parar e fechar. Raio e queda de energia são as causas mais comuns de queima.', 'Preciso de uma placa para motor de portão.'],
+  placas: ['Placas', 'A placa é o cérebro do motor.', 'Recebe o sinal do controle e manda abrir, parar e fechar. A gente confere o modelo certo para o seu motor.', 'Preciso de uma placa para motor de portão.'],
   sensores: ['Sensores', 'Fazem o portão voltar se tiver algo no caminho.', 'Ficam um de cada lado da passagem. Quando alguém, um carro ou um bicho cruza a linha, o portão reabre.', 'Quero saber sobre sensor para portão.'],
-  fim: ['Fim de curso', 'Avisa o motor onde parar.', 'Se o portão bate no final ou para antes da hora, muitas vezes é ele que está desregulado ou com defeito.', 'Meu portão não para no lugar certo. Acho que é o fim de curso.'],
+  fim: ['Fim de curso', 'Avisa o motor onde parar.', 'É ele que faz o portão parar certinho, aberto ou fechado. A gente regula ou troca.', 'Preciso de ajuda com o fim de curso do meu portão.'],
   controles: ['Controles', 'Controle novo, cópia ou reposição.', 'Perdeu, quebrou ou quer mais um para a família? Mande uma foto do seu para a gente ver o modelo.', 'Preciso de controle para o meu portão.'],
-  pecas: ['Reposição', 'Engrenagem, cremalheira e outras peças que gastam.', 'Barulho de dente pulando costuma ser engrenagem ou cremalheira gasta. Trocar cedo evita forçar o motor.', 'Preciso de uma peça de reposição para o meu portão.'],
+  pecas: ['Reposição', 'Engrenagem, cremalheira e outras peças que gastam.', 'Com o uso, essas peças se desgastam. A gente confere e troca o que precisar.', 'Preciso de uma peça de reposição para o meu portão.'],
   eletrica: ['Parte elétrica', 'Do quadro de luz até o motor.', 'Ponto de energia, disjuntor próprio, fiação e aterramento, para o motor trabalhar com segurança.', 'Preciso da parte elétrica para o motor do portão.'],
   instalacao: ['Instalação', 'Você recebe o portão funcionando.', 'A gente instala o motor, regula a força e o ponto de parada, cadastra os controles e mostra como abrir na mão se faltar luz.', 'Quero um orçamento de instalação de motor de portão.'],
 };
@@ -82,20 +82,21 @@ abas.addEventListener('keydown', (e) => {
 mostrarPeca('motores');
 
 // ---------- defeitos ----------
+// Só orientação básica para leigo. Causa provável e conserto ficam com o técnico, a pedido do dono.
 const DEFEITOS = [
-  ['Não dá sinal nenhum', 'Veja se o disjuntor caiu e se tem energia na tomada do motor.', 'Placa, fusível ou alimentação elétrica.'],
-  ['Faz barulho e não anda', 'Veja se o motor não ficou destravado para uso manual.', 'Capacitor, engrenagem gasta ou portão travado no trilho.'],
-  ['Fecha e volta sozinho', 'Limpe a lente dos sensores com pano seco e tire o que estiver na frente.', 'Sensor desalinhado ou força mal regulada.'],
-  ['Não para no lugar certo', 'Evite usar pelo controle até resolver, para não bater.', 'Fim de curso desregulado ou com defeito.'],
-  ['Controle só pega de perto', 'Troque a bateria do controle.', 'Antena, receptor ou o próprio controle.'],
-  ['Está pesado ou fazendo barulho', 'Veja se tem pedra ou sujeira no trilho.', 'Roldana, trilho, mola, cabo ou cremalheira.'],
+  ['Não dá sinal nenhum', 'Veja se tem luz no resto da casa. Se tiver, chame a gente.'],
+  ['Faz barulho e não anda', 'Pare de apertar o controle, para não forçar o motor, e chame a gente.'],
+  ['Fecha e volta sozinho', 'Veja se não tem nada parado na passagem do portão. Se continuar, chame a gente.'],
+  ['Não para no lugar certo', 'Evite usar o portão até a gente olhar, para ele não bater.'],
+  ['Controle só pega de perto', 'Se tiver outro controle, teste com ele. Se continuar, chame a gente.'],
+  ['Está pesado ou fazendo barulho', 'Não force o portão. Quanto antes a gente olhar, menor a chance de estragar mais.'],
 ];
 const sintomas = $('#sintomas'), laudo = $('#laudo');
 sintomas.innerHTML = DEFEITOS.map(([t], i) => `<button type="button" data-i="${i}" aria-pressed="false">${t}</button>`).join('');
 function diagnosticar(i) {
-  const [t, tente, causa] = DEFEITOS[i];
+  const [t, dica] = DEFEITOS[i];
   $$('button', sintomas).forEach((b, n) => b.setAttribute('aria-pressed', n === i));
-  $('h3', laudo).textContent = t; $('.tente', laudo).textContent = tente; $('.causa', laudo).textContent = causa;
+  $('h3', laudo).textContent = t; $('.dica', laudo).textContent = dica;
   $('.zap', laudo).href = window.linkZap(`Olá! Meu portão está com problema: ${t.toLowerCase()}. Podem me ajudar?`);
 }
 sintomas.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { diagnosticar(+b.dataset.i); if (matchMedia('(max-width: 860px)').matches) laudo.scrollIntoView({ block: 'nearest' }); } });
