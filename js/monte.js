@@ -8,7 +8,7 @@
   const escolhas = () => {
     const d = new FormData(form);
     return { tipo: d.get('tipo'), modelo: d.get('modelo'), cor: d.get('cor'), l: +d.get('largura'), a: +d.get('altura'),
-      uso: d.get('uso'), motor: d.get('motor'), controles: +d.get('controles'), extras: d.getAll('extra'), cidade: d.get('cidade').trim() };
+      uso: d.get('uso'), tempo: +d.get('tempo'), motor: d.get('motor'), controles: +d.get('controles'), extras: d.getAll('extra'), cidade: d.get('cidade').trim() };
   };
 
   function folha({ modelo, cor }, w, h) {
@@ -49,23 +49,49 @@
       form.querySelector(`[data-mais=${n}]`).disabled = +i.value >= +i.max;
     }
     desenhar(s);
+    mensagem(s);
     document.querySelector('#monte-dica').textContent = s.tipo === 'Deslizante'
       ? `Para abrir por inteiro, ele precisa de cerca de ${metros(s.l)} livres na lateral.`
       : 'Ele sobe, então não ocupa a lateral. Só precisa de espaço livre na frente e no alto.';
+  }
+
+  function mensagem(s = escolhas()) {
     const linhas = ['Olá! Montei uma ideia de portão no site e gostaria de um orçamento:', `• Portão: ${s.tipo}, ${s.modelo.toLowerCase()}, ${s.cor.toLowerCase()}`,
-      `• Tamanho: ${metros(s.l)} de largura x ${metros(s.a)} de altura`, `• Onde: ${s.uso}`, `• Situação: ${s.motor}`, `• Controles: ${s.controles}`, `• Extras: ${s.extras.join(', ') || 'nenhum'}`];
+      `• Tamanho: ${metros(s.l)} de largura x ${metros(s.a)} de altura`, `• Tempo para abrir: cerca de ${s.tempo} segundos`, `• Onde: ${s.uso}`, `• Situação: ${s.motor}`, `• Controles: ${s.controles}`, `• Extras: ${s.extras.join(', ') || 'nenhum'}`];
     if (s.cidade) linhas.push(`• Cidade ou bairro: ${s.cidade}`);
     document.querySelector('#monte-enviar').href = window.linkZap(linhas.join('\n'));
   }
-  const testar = document.querySelector('#monte-testar');
-  testar.addEventListener('click', () => { aberto = !aberto; svg.classList.toggle('aberto', aberto); testar.textContent = aberto ? 'Fechar o portão' : 'Abrir o portão'; });
-  form.addEventListener('input', atualizar);
+  // O portão leva o tempo escolhido de verdade, e o cronômetro acompanha.
+  const testar = document.querySelector('#monte-testar'), relogio = document.querySelector('#cronometro strong');
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)');
+  let quadro = 0;
+  function mover(abrir) {
+    cancelAnimationFrame(quadro);
+    aberto = abrir;
+    const tempo = escolhas().tempo, inicio = performance.now();
+    svg.style.setProperty('--tempo', tempo + 's');
+    svg.getBoundingClientRect(); // aplica o desenho atual antes de animar
+    svg.classList.toggle('aberto', aberto);
+    testar.textContent = aberto ? 'Fechar o portão' : 'Abrir o portão';
+    const contar = (agora) => {
+      const t = calmo.matches ? tempo : Math.min(tempo, Math.max(0, (agora - inicio) / 1000));
+      relogio.textContent = t.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+      if (t < tempo) quadro = requestAnimationFrame(contar);
+    };
+    contar(inicio);
+  }
+  testar.addEventListener('click', () => mover(!aberto));
+  form.addEventListener('input', (e) => {
+    if (e.target.name === 'tempo') { aberto = false; atualizar(); mover(true); return; }
+    // Redesenhar corta a animação no meio: para o cronômetro junto.
+    if (e.target.name !== 'cidade') { cancelAnimationFrame(quadro); relogio.textContent = '0,0'; atualizar(); } else mensagem();
+  });
   form.addEventListener('click', (e) => {
     const b = e.target.closest('[data-menos], [data-mais]');
     if (!b) return;
     const i = form.elements[b.dataset.menos || b.dataset.mais];
     b.dataset.menos ? i.stepDown() : i.stepUp();
-    atualizar();
+    i.dispatchEvent(new Event('input', { bubbles: true }));
     if (b.disabled) i.focus(); // botão desativado perderia o foco do teclado
   });
   form.addEventListener('submit', (e) => e.preventDefault());

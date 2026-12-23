@@ -74,6 +74,7 @@
       <div class="monte-area">
         <form id="monte-form" autocomplete="off">
           <fieldset><legend>Como ele abre</legend><div class="opcoes"><label><input type="radio" name="tipo" value="Deslizante" checked><span>Deslizante</span></label><label><input type="radio" name="tipo" value="Basculante"><span>Basculante</span></label></div></fieldset>
+          <fieldset><legend>Tempo para abrir</legend><div class="opcoes"><label><input type="radio" name="tempo" value="4"><span>4 segundos</span></label><label><input type="radio" name="tempo" value="8" checked><span>8 segundos</span></label><label><input type="radio" name="tempo" value="13"><span>13 segundos</span></label></div><small>Toque em um tempo para ver o portão abrir nessa velocidade.</small></fieldset>
           <fieldset><legend>Tamanho</legend>
             <div class="passo"><label for="m-largura">Largura <output data-valor="largura"></output></label><div><button type="button" data-menos="largura" aria-label="Diminuir largura">−</button><input id="m-largura" name="largura" type="range" min="2" max="8" step="0.25" value="3.5"><button type="button" data-mais="largura" aria-label="Aumentar largura">+</button></div></div>
             <div class="passo"><label for="m-altura">Altura <output data-valor="altura"></output></label><div><button type="button" data-menos="altura" aria-label="Diminuir altura">−</button><input id="m-altura" name="altura" type="range" min="1.5" max="3.5" step="0.1" value="2.3"><button type="button" data-mais="altura" aria-label="Aumentar altura">+</button></div></div>
@@ -88,9 +89,10 @@
         </form>
         <div class="monte-resultado">
           <svg id="planta" viewBox="0 0 600 380" role="img" aria-label="Desenho do portão que você montou"></svg>
+          <p id="cronometro"><strong>0,0</strong> s</p>
           <p id="monte-dica" aria-live="polite"></p>
           <div class="acoes"><button type="button" id="monte-testar">Abrir o portão</button><a class="zap grande" id="monte-enviar" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-zap"/></svg>Enviar no WhatsApp</a></div>
-          <small>Abre o WhatsApp com tudo escrito. As medidas são só uma ideia e podem mudar no orçamento.</small>
+          <small>Abre o WhatsApp com tudo escrito. As medidas e o tempo são só uma ideia: a velocidade real depende do motor, do tamanho e do peso do portão.</small>
         </div>
       </div>
     </section>

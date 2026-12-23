@@ -112,7 +112,10 @@ legend { padding: 0; margin-bottom: .6rem; font-weight: 700; font-size: 1.15rem;
 .monte-resultado { position: sticky; top: 5.5rem; padding: 1.2rem; background: #fff; border-radius: 14px; }
 #planta { width: 100%; height: auto; background: var(--ceu); border-radius: 8px; }
 .medida { font-weight: 800; font-size: 22px; fill: var(--tinta); }
-.folha { transition: transform 2s cubic-bezier(.45, .05, .4, 1); }
+.folha { transition: transform var(--tempo, 8s) cubic-bezier(.3, .2, .7, .8); }
+#cronometro { margin-top: .8rem; font-size: 1.3rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+#cronometro strong { font-size: 2.2rem; font-weight: 800; }
+.opcoes + small { margin-top: .6rem; }
 .aberto .corre { transform: translateX(calc(var(--w) * .97)); }
 .aberto .sobe { transform: scaleY(.13); }
 #monte-dica { margin: 1rem 0; font-weight: 600; min-height: 3.1em; }
